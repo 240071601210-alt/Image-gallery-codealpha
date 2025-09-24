@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Manaz's Gallery — Fixed</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <aside class="sidebar glass">
+    <h2>📸 Gallery</h2>
+    <button onclick="showSection('all')">🖼 All Photos</button>
+    <button onclick="showSection('favorites')">❤ Favorites</button>
+    <button onclick="showSection('albums')">📁 Albums</button>
+    <button onclick="showSection('hidden')">🙈 Hidden</button>
+    <button onclick="showSection('trash')">🗑 Recently Deleted</button>
+    <button onclick="startSlideshow()">▶ Slideshow</button>
+  </aside>
+
+  <header class="glass">
+    <input id="searchBar" placeholder="Search photos by URL (example: picsum)..." />
+    <div class="controls">
+      <button id="darkModeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="all" class="gallery"></section>
+    <section id="favorites" class="gallery hidden"></section>
+    <section id="albums" class="gallery hidden"></section>
+    <section id="hidden" class="gallery hidden"></section>
+    <section id="trash" class="gallery hidden"></section>
+  </main>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+    <img id="lightbox-img" src="" alt="Preview">
+    <div class="toolbar glass">
+      <button onclick="toggleFavorite()" title="Toggle favorite">❤</button>
+      <button onclick="toggleHidden()" title="Toggle hidden">🙈</button>
+      <button onclick="applyFilter('grayscale')" title="Grayscale">⚫</button>
+      <button onclick="applyFilter('sepia')" title="Sepia">🟤</button>
+      <button onclick="applyFilter('brightness')" title="Brightness">☀</button>
+      <button onclick="rotateImage()" title="Rotate">↩</button>
+      <button onclick="deleteImage()" title="Delete">🗑</button>
+    </div>
+    <span class="next" onclick="changeSlide(1)">&#10095;</span>
+  </div>
+
+  <div id="uploadArea" class="glass">
+    <p>Drag & Drop or <label for="fileInput" style="text-decoration:underline; cursor:pointer;">Click to Upload</label></p>
+    <input id="fileInput" type="file" multiple hidden />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
